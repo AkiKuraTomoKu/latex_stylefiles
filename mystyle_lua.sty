@@ -10,6 +10,7 @@
 % https://tex.stackexchange.com/questions/68890/how-can-i-draw-snake-arrow-in-automata-using-tikz
 \usetikzlibrary{quotes, intersections, calc, arrows.meta, patterns, angles, decorations.pathmorphing}
 \usetikzlibrary{decorations.markings, decorations.pathmorphing}
+\usetikzlibrary{math}
 \usepackage{tikz-3dplot}
 \usepackage[
 	europeanresistors,
@@ -34,6 +35,7 @@
     prefix=tikz_cache/, % キャッシュ保存先ディレクトリ（事前に空フォルダを作成しておく）
     system call={lualatex \tikzexternalcheckshellescape -halt-on-error -interaction=batchmode -jobname "\image" "\texsource"}
 ]
+\usepgfplotslibrary{groupplots}
 
 %% ここまでグラフ描画用
 
@@ -93,6 +95,7 @@
 \sisetup{output-complex-root = {\j}}
 \sisetup{per-mode=symbol}
 \sisetup{range-phrase = \text{--}}
+\sisetup{retain-explicit-plus = true}
 \DeclareSIUnit\voltampere{VA} % ボルトアンペア（皮相電力）
 \DeclareSIUnit\var{var}% バール（無効電力）
 \DeclareSIUnit\year{year}% バール（無効電力）
@@ -108,6 +111,17 @@
 \DeclareSIUnit\angstrom{\text{\AA}}% オングストローム
 \DeclareSIUnit\sample{Sa}% サンプル
 \DeclareSIUnit\atm{atm}% 標準大気圧
+
+\makeatletter
+% カウンタの値を五十音順のカタカナに変換するマクロ
+\def\katakana#1{\expandafter\@katakana\csname c@#1\endcsname}
+\def\@katakana#1{%
+  \ifcase#1\or ア\or イ\or ウ\or エ\or オ\or カ\or キ\or ク\or ケ\or コ%
+  \or サ\or シ\or ス\or セ\or ソ\or タ\or チ\or ツ\or テ\or ト%
+  \or ナ\or ニ\or ヌ\or ネ\or ノ\or ハ\or ヒ\or フ\or ヘ\or ホ%
+  \or マ\or ミ\or ム\or メ\or モ\or ヤ\or ユ\or ヨ\or ラ\or リ%
+  \or ル\or レ\or ロ\or ワ\or ヲ\or ン\else\@ctrerr\fi}
+\makeatother
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
